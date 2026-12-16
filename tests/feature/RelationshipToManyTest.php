@@ -2,6 +2,7 @@
 
 namespace Tobyz\Tests\JsonApiServer\feature;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tobyz\JsonApiServer\Endpoint\Create;
 use Tobyz\JsonApiServer\Endpoint\Show;
 use Tobyz\JsonApiServer\Exception\BadRequestException;
@@ -279,5 +280,89 @@ class RelationshipToManyTest extends AbstractTestCase
         );
 
         $this->assertEquals(201, $response->getStatusCode());
+    }
+
+    public static function malformedDataProvider(): array
+    {
+        $valid = ['type' => 'users', 'id' => '1'];
+
+        return [
+            'data is a string' => ['x', '/data'],
+            'data is an integer' => [1, '/data'],
+            'data is false' => [false, '/data'],
+            'data is a single identifier' => [$valid, '/data'],
+            'identifier is a string' => [['1'], '/data/0'],
+            'identifier is an integer' => [[1], '/data/0'],
+            'identifier is null' => [[null], '/data/0'],
+            'second identifier is a string' => [[$valid, '1'], '/data/1'],
+            'id is a list' => [[['type' => 'users', 'id' => ['1']]], '/data/0/id'],
+            'id is an empty list' => [[['type' => 'users', 'id' => []]], '/data/0/id'],
+            'id is an object' => [[['type' => 'users', 'id' => ['a' => 1]]], '/data/0/id'],
+            'second id is a list' => [[$valid, ['type' => 'users', 'id' => ['1']]], '/data/1/id'],
+            'type is a list' => [[['type' => ['users'], 'id' => '1']], '/data/0/type'],
+            'type is a boolean' => [[['type' => true, 'id' => '1']], '/data/0/type'],
+            'type is missing' => [[['id' => '1']], '/data/0'],
+            'id is missing' => [[['type' => 'users']], '/data/0'],
+        ];
+    }
+
+    #[DataProvider('malformedDataProvider')]
+    public function test_to_many_create_malformed_data(mixed $data, string $pointer)
+    {
+        try {
+            $this->createUserWithFriends($data);
+        } catch (BadRequestException $e) {
+            $this->assertEquals(
+                "/data/relationships/friends$pointer",
+                $e->getJsonApiErrors()[0]['source']['pointer'] ?? null,
+            );
+
+            return;
+        }
+
+        $this->fail('Expected a BadRequestException');
+    }
+
+    public static function acceptedDataProvider(): array
+    {
+        return [
+            'null' => [null, []],
+            'empty list' => [[], []],
+            'string id' => [[['type' => 'users', 'id' => '1']], ['1']],
+            'integer id' => [[['type' => 'users', 'id' => 1]], ['1']],
+        ];
+    }
+
+    #[DataProvider('acceptedDataProvider')]
+    public function test_to_many_create_accepted_data(mixed $data, array $ids)
+    {
+        $this->assertSame($ids, array_column($this->createUserWithFriends($data)->friends, 'id'));
+    }
+
+    private function createUserWithFriends(mixed $data): object
+    {
+        $this->api->resource(
+            $resource = new MockResource(
+                'users',
+                models: [(object) ['id' => '1']],
+                endpoints: [Create::make()],
+                fields: [
+                    ToMany::make('friends')
+                        ->type('users')
+                        ->writable(),
+                ],
+            ),
+        );
+
+        $this->api->handle(
+            $this->buildRequest('POST', '/users')->withParsedBody([
+                'data' => [
+                    'type' => 'users',
+                    'relationships' => ['friends' => ['data' => $data]],
+                ],
+            ]),
+        );
+
+        return $resource->models[1];
     }
 }

@@ -83,12 +83,17 @@ abstract class Relationship extends Field
 
     protected function findResourceForIdentifier(array $identifier, Context $context): mixed
     {
-        if (!isset($identifier['type'])) {
-            throw new BadRequestException('type not specified');
-        }
+        foreach (['type', 'id'] as $member) {
+            if (!isset($identifier[$member])) {
+                throw new BadRequestException("$member not specified");
+            }
 
-        if (!isset($identifier['id'])) {
-            throw new BadRequestException('id not specified');
+            // Only arrays are rejected: existing clients send integer IDs.
+            if (is_array($identifier[$member])) {
+                throw (new BadRequestException("$member must be a string"))->setSource([
+                    'pointer' => "/$member",
+                ]);
+            }
         }
 
         $resources = array_merge(
@@ -98,7 +103,7 @@ abstract class Relationship extends Field
             ),
         );
 
-        if (in_array($identifier['type'], $resources)) {
+        if (in_array($identifier['type'], $resources, true)) {
             return $this->findResource(
                 $context->withCollection($context->resource($identifier['type'])),
                 $identifier['id'],
