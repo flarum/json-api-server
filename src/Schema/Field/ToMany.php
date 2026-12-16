@@ -46,7 +46,9 @@ class ToMany extends Relationship
             throw new BadRequestException('relationship does not include data key');
         }
 
-        if (!array_is_list($value['data'] ?? [])) {
+        $data = $value['data'] ?? [];
+
+        if (!is_array($data) || !array_is_list($data)) {
             throw (new BadRequestException(
                 'relationship data must be a list of identifier objects',
             ))->setSource(['pointer' => '/data']);
@@ -54,8 +56,12 @@ class ToMany extends Relationship
 
         $models = [];
 
-        foreach ($value['data'] as $i => $identifier) {
+        foreach ($data as $i => $identifier) {
             try {
+                if (!is_array($identifier)) {
+                    throw new BadRequestException('identifier must be an object');
+                }
+
                 $models[] = $this->findResourceForIdentifier($identifier, $context);
             } catch (Sourceable $e) {
                 throw $e->prependSource(['pointer' => "/data/$i"]);

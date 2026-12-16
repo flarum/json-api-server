@@ -2,6 +2,7 @@
 
 namespace Tobyz\Tests\JsonApiServer\feature;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tobyz\JsonApiServer\Endpoint\Create;
 use Tobyz\JsonApiServer\Endpoint\Show;
 use Tobyz\JsonApiServer\Exception\BadRequestException;
@@ -306,5 +307,81 @@ class RelationshipToOneTest extends AbstractTestCase
                 ],
             ]),
         );
+    }
+
+    public static function malformedDataProvider(): array
+    {
+        return [
+            'data is a string' => ['x', '/data'],
+            'data is an integer' => [1, '/data'],
+            'data is false' => [false, '/data'],
+            'id is a list' => [['type' => 'users', 'id' => ['1']], '/data/id'],
+            'id is an empty list' => [['type' => 'users', 'id' => []], '/data/id'],
+            'id is an object' => [['type' => 'users', 'id' => ['a' => 1]], '/data/id'],
+            'type is a list' => [['type' => ['users'], 'id' => '1'], '/data/type'],
+            'type is a boolean' => [['type' => true, 'id' => '1'], '/data/type'],
+            'type is missing' => [['id' => '1'], '/data'],
+            'id is missing' => [['type' => 'users'], '/data'],
+        ];
+    }
+
+    #[DataProvider('malformedDataProvider')]
+    public function test_to_one_create_malformed_data(mixed $data, string $pointer)
+    {
+        try {
+            $this->createUserWithFriend($data);
+        } catch (BadRequestException $e) {
+            $this->assertEquals(
+                "/data/relationships/friend$pointer",
+                $e->getJsonApiErrors()[0]['source']['pointer'] ?? null,
+            );
+
+            return;
+        }
+
+        $this->fail('Expected a BadRequestException');
+    }
+
+    public static function acceptedDataProvider(): array
+    {
+        return [
+            'null' => [null, null],
+            'string id' => [['type' => 'users', 'id' => '1'], '1'],
+            'integer id' => [['type' => 'users', 'id' => 1], '1'],
+        ];
+    }
+
+    #[DataProvider('acceptedDataProvider')]
+    public function test_to_one_create_accepted_data(mixed $data, ?string $id)
+    {
+        $this->assertSame($id, $this->createUserWithFriend($data)->friend?->id);
+    }
+
+    private function createUserWithFriend(mixed $data): object
+    {
+        $this->api->resource(
+            $resource = new MockResource(
+                'users',
+                models: [(object) ['id' => '1']],
+                endpoints: [Create::make()],
+                fields: [
+                    ToOne::make('friend')
+                        ->type('users')
+                        ->nullable()
+                        ->writable(),
+                ],
+            ),
+        );
+
+        $this->api->handle(
+            $this->buildRequest('POST', '/users')->withParsedBody([
+                'data' => [
+                    'type' => 'users',
+                    'relationships' => ['friend' => ['data' => $data]],
+                ],
+            ]),
+        );
+
+        return $resource->models[1];
     }
 }

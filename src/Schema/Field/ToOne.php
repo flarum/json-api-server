@@ -57,6 +57,12 @@ class ToOne extends Relationship
             return null;
         }
 
+        if (!is_array($value['data'])) {
+            throw (new BadRequestException(
+                'relationship data must be an identifier object or null',
+            ))->setSource(['pointer' => '/data']);
+        }
+
         try {
             return $this->findResourceForIdentifier($value['data'], $context);
         } catch (Sourceable $e) {
