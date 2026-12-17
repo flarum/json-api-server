@@ -2,7 +2,7 @@
     "name": "flarum/json-api-server",
     "description": "A fully automated JSON:API server implementation in PHP.",
     "require": {
-        "php": ">=8.1",
+        "php": "^8.3",
         "ext-json": "*",
         "asispts/http-accept": "^1.0",
         "doctrine/inflector": "^2.0",
@@ -34,7 +34,7 @@
     "require-dev": {
         "ext-pdo_sqlite": "*",
         "dms/phpunit-arraysubset-asserts": "^0.5.0",
-        "illuminate/database": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/database": "^13.0",
         "phpbench/phpbench": "^1.2",
         "phpunit/phpunit": "^10.2.2"
     },

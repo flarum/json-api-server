@@ -7,6 +7,7 @@
         "docs:build": "vitepress build docs",
         "docs:preview": "vitepress preview docs",
         "prettier": "prettier --write '**/*' --ignore-unknown",
+        "prettier:check": "prettier --check '**/*' --ignore-unknown",
         "release": "release-it"
     },
     "devDependencies": {

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-json-api-server requires **PHP 8.1+** and **ext-json**.
+json-api-server requires **PHP 8.3+** and **ext-json**.
 
 ## Installation
 
