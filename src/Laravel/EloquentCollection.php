@@ -35,7 +35,7 @@ abstract class EloquentCollection implements Collection, Listable, Paginatable, 
         return array_map(function ($type) use ($context) {
             $resource = $context->resource($type);
 
-            if (!$resource instanceof EloquentResource) {
+            if (!($resource instanceof EloquentResource)) {
                 throw new RuntimeException('must be Eloquent resource');
             }
 
@@ -70,9 +70,7 @@ abstract class EloquentCollection implements Collection, Listable, Paginatable, 
         return $query;
     }
 
-    public function scope(UnionBuilder $query, Context $context): void
-    {
-    }
+    public function scope(UnionBuilder $query, Context $context): void {}
 
     public function results(object $query, Context $context): array
     {

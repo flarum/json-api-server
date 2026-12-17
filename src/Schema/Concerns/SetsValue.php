@@ -53,7 +53,7 @@ trait SetsValue
      */
     public function default(mixed $default): static
     {
-        if (!$default instanceof Closure) {
+        if (!($default instanceof Closure)) {
             $default = fn() => $default;
         }
 

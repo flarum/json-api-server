@@ -18,9 +18,7 @@ abstract class Field
     public ?string $description = null;
     public array $schema = [];
 
-    public function __construct(public readonly string $name)
-    {
-    }
+    public function __construct(public readonly string $name) {}
 
     public static function make(string $name): static
     {

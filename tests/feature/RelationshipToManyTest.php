@@ -31,11 +31,7 @@ class RelationshipToManyTest extends AbstractTestCase
                     (object) ['id' => '3', 'friends' => [$user1, $user2]],
                 ],
                 endpoints: [Show::make()],
-                fields: [
-                    ToMany::make('friends')
-                        ->withLinkage()
-                        ->type('users'),
-                ],
+                fields: [ToMany::make('friends')->withLinkage()->type('users')],
             ),
         );
 
@@ -67,11 +63,7 @@ class RelationshipToManyTest extends AbstractTestCase
                 'users',
                 models: [(object) ['id' => '3', 'friends' => []]],
                 endpoints: [Show::make()],
-                fields: [
-                    ToMany::make('friends')
-                        ->withLinkage()
-                        ->type('users'),
-                ],
+                fields: [ToMany::make('friends')->withLinkage()->type('users')],
             ),
         );
 
@@ -139,11 +131,7 @@ class RelationshipToManyTest extends AbstractTestCase
                     (object) ['id' => '3', 'friends' => [$user1, $user2]],
                 ],
                 endpoints: [Show::make()],
-                fields: [
-                    ToMany::make('friends')
-                        ->type('users')
-                        ->includable(),
-                ],
+                fields: [ToMany::make('friends')->type('users')->includable()],
             ),
         );
 
@@ -176,12 +164,7 @@ class RelationshipToManyTest extends AbstractTestCase
                 'users',
                 models: [(object) ['id' => '1'], (object) ['id' => '2']],
                 endpoints: [Create::make()],
-                fields: [
-                    ToMany::make('friends')
-                        ->type('users')
-                        ->writable()
-                        ->includable(),
-                ],
+                fields: [ToMany::make('friends')->type('users')->writable()->includable()],
             ),
         );
 
@@ -227,11 +210,7 @@ class RelationshipToManyTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    ToMany::make('friends')
-                        ->type('users')
-                        ->writable(),
-                ],
+                fields: [ToMany::make('friends')->type('users')->writable()],
             ),
         );
 
@@ -346,11 +325,7 @@ class RelationshipToManyTest extends AbstractTestCase
                 'users',
                 models: [(object) ['id' => '1']],
                 endpoints: [Create::make()],
-                fields: [
-                    ToMany::make('friends')
-                        ->type('users')
-                        ->writable(),
-                ],
+                fields: [ToMany::make('friends')->type('users')->writable()],
             ),
         );
 

@@ -21,21 +21,15 @@ class PostsResource extends Resource
     public function fields(): array
     {
         return [
-            Field\Attribute::make('title')
-                ->type(Type\Str::make())
-                ->writable(),
+            Field\Attribute::make('title')->type(Type\Str::make())->writable(),
 
-            Field\Attribute::make('body')
-                ->type(Type\Str::make())
-                ->writable(),
+            Field\Attribute::make('body')->type(Type\Str::make())->writable(),
 
             Field\Attribute::make('createdAt')
                 ->type(Type\DateTime::make())
                 ->default(fn() => new DateTime()),
 
-            Field\ToOne::make('author')
-                ->type('users')
-                ->includable(),
+            Field\ToOne::make('author')->type('users')->includable(),
 
             Field\ToMany::make('comments'),
         ];
@@ -71,9 +65,7 @@ Hiding a field completely is useful when you want it the field to be available
 for writing but not reading – for example, a password field:
 
 ```php
-Attribute::make('password')
-    ->hidden()
-    ->writable();
+Attribute::make('password')->hidden()->writable();
 ```
 
 ## Reading
@@ -198,9 +190,7 @@ If you would like to mark a writable field as required, so that it must be
 provided when creating a new resource, you can use the `required` method:
 
 ```php
-Attribute::make('email')
-    ->writable()
-    ->required();
+Attribute::make('email')->writable()->required();
 ```
 
 ### Nullable
@@ -210,9 +200,7 @@ you would like to allow `null` as a valid value for a field, you can use the
 `nullable` method:
 
 ```php
-Attribute::make('color')
-    ->writable()
-    ->nullable();
+Attribute::make('color')->writable()->nullable();
 ```
 
 ### Deserialization

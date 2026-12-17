@@ -31,8 +31,7 @@ class MockResource extends AbstractResource implements
         private readonly array $meta = [],
         private readonly array $filters = [],
         private readonly array $sorts = [],
-    ) {
-    }
+    ) {}
 
     public function type(): string
     {

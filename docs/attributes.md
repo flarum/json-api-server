@@ -67,11 +67,7 @@ Use the `minimum` and `maximum` methods to specify the range of possible values.
 ```php
 use Tobyz\JsonApiServer\Schema\Type\Number;
 
-Attribute::make('number')->type(
-    Number::make()
-        ->minimum(1)
-        ->maximum(20),
-);
+Attribute::make('number')->type(Number::make()->minimum(1)->maximum(20));
 ```
 
 By default, these values are included in the range. To exclude the boundary
@@ -81,9 +77,7 @@ values, you can add a second argument:
 use Tobyz\JsonApiServer\Schema\Type\Number;
 
 Attribute::make('number')->type(
-    Number::make()
-        ->minimum(1, exclusive: true)
-        ->maximum(20, exclusive: true),
+    Number::make()->minimum(1, exclusive: true)->maximum(20, exclusive: true),
 );
 ```
 
@@ -114,11 +108,7 @@ Attribute::make('name')->type(Str::make());
 String length can be restricted using the `minLength` and `maxLength` methods:
 
 ```php
-Attribute::make('name')->type(
-    Str::make()
-        ->minLength(3)
-        ->maxLength(20),
-);
+Attribute::make('name')->type(Str::make()->minLength(3)->maxLength(20));
 ```
 
 #### `enum`
@@ -167,7 +157,5 @@ the API.
 ```php
 use Tobyz\JsonApiServer\Schema\Field\BooleanDateTime;
 
-BooleanDateTime::make('isDeleted')
-    ->property('deleted_at')
-    ->writable();
+BooleanDateTime::make('isDeleted')->property('deleted_at')->writable();
 ```

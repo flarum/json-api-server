@@ -85,11 +85,7 @@ class RelationshipToOneTest extends AbstractTestCase
                     (object) ['id' => '2', 'friend' => $user1],
                 ],
                 endpoints: [Show::make()],
-                fields: [
-                    ToOne::make('friend')
-                        ->type('users')
-                        ->withoutLinkage(),
-                ],
+                fields: [ToOne::make('friend')->type('users')->withoutLinkage()],
             ),
         );
 
@@ -125,11 +121,7 @@ class RelationshipToOneTest extends AbstractTestCase
                     (object) ['id' => '2', 'friend' => $user1],
                 ],
                 endpoints: [Show::make()],
-                fields: [
-                    ToOne::make('friend')
-                        ->type('users')
-                        ->includable(),
-                ],
+                fields: [ToOne::make('friend')->type('users')->includable()],
             ),
         );
 
@@ -155,12 +147,7 @@ class RelationshipToOneTest extends AbstractTestCase
                 'users',
                 models: [(object) ['id' => '1']],
                 endpoints: [Create::make()],
-                fields: [
-                    ToOne::make('friend')
-                        ->type('users')
-                        ->writable()
-                        ->includable(),
-                ],
+                fields: [ToOne::make('friend')->type('users')->writable()->includable()],
             ),
         );
 
@@ -192,11 +179,7 @@ class RelationshipToOneTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    ToOne::make('friend')
-                        ->type('users')
-                        ->writable(),
-                ],
+                fields: [ToOne::make('friend')->type('users')->writable()],
             ),
         );
 
@@ -260,11 +243,7 @@ class RelationshipToOneTest extends AbstractTestCase
                 'users',
                 models: [(object) ['id' => '1']],
                 endpoints: [Create::make()],
-                fields: [
-                    ToOne::make('pet')
-                        ->collection('animals')
-                        ->writable(),
-                ],
+                fields: [ToOne::make('pet')->collection('animals')->writable()],
             ),
         );
 
@@ -288,12 +267,7 @@ class RelationshipToOneTest extends AbstractTestCase
                 'users',
                 models: [(object) ['id' => '1']],
                 endpoints: [Create::make()],
-                fields: [
-                    ToOne::make('friend')
-                        ->type('users')
-                        ->writable()
-                        ->includable(),
-                ],
+                fields: [ToOne::make('friend')->type('users')->writable()->includable()],
             ),
         );
 
@@ -364,12 +338,7 @@ class RelationshipToOneTest extends AbstractTestCase
                 'users',
                 models: [(object) ['id' => '1']],
                 endpoints: [Create::make()],
-                fields: [
-                    ToOne::make('friend')
-                        ->type('users')
-                        ->nullable()
-                        ->writable(),
-                ],
+                fields: [ToOne::make('friend')->type('users')->nullable()->writable()],
             ),
         );
 

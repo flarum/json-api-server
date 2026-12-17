@@ -79,7 +79,7 @@ class Serializer
             $this->whenResolved($value, function (mixed $value) use ($key, $field, $context) {
                 if (
                     ($value = $field->serializeValue($value, $context)) ||
-                    !$field instanceof Relationship
+                    !($field instanceof Relationship)
                 ) {
                     set_value($this->map[$key], $field, $value);
                 }

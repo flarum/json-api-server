@@ -46,11 +46,7 @@ class BooleanTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('name')
-                        ->type(Boolean::make())
-                        ->writable(),
-                ],
+                fields: [Attribute::make('name')->type(Boolean::make())->writable()],
             ),
         );
 

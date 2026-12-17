@@ -46,11 +46,7 @@ class StrTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('name')
-                        ->type(Str::make())
-                        ->writable(),
-                ],
+                fields: [Attribute::make('name')->type(Str::make())->writable()],
             ),
         );
 

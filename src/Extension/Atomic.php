@@ -15,9 +15,7 @@ class Atomic extends Extension
 {
     public const URI = 'https://jsonapi.org/ext/atomic';
 
-    public function __construct(private readonly string $path = 'operations')
-    {
-    }
+    public function __construct(private readonly string $path = 'operations') {}
 
     public function uri(): string
     {

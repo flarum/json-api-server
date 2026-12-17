@@ -45,9 +45,7 @@ class SparseFieldsetsTest extends AbstractTestCase
                     Attribute::make('title'),
                     Attribute::make('body'),
                     Attribute::make('exclude'),
-                    ToOne::make('author')
-                        ->type('users')
-                        ->includable(),
+                    ToOne::make('author')->type('users')->includable(),
                 ],
             ),
         );
