@@ -4,6 +4,7 @@ namespace Tobyz\JsonApiServer\Laravel\Filter;
 
 use LogicException;
 use Tobyz\JsonApiServer\Context;
+use Tobyz\JsonApiServer\Laravel\Concerns\ScopesRelatedQueries;
 use Tobyz\JsonApiServer\Laravel\EloquentResource;
 use Tobyz\JsonApiServer\Schema\Field\Relationship;
 use Tobyz\JsonApiServer\Schema\Filter;
@@ -12,6 +13,8 @@ use function Tobyz\JsonApiServer\apply_filters;
 
 class WhereHas extends Filter
 {
+    use ScopesRelatedQueries;
+
     protected const QUERY_BUILDER_METHOD = 'whereHas';
 
     public Relationship|string|null $field = null;
@@ -54,13 +57,12 @@ class WhereHas extends Filter
         }
 
         $relatedCollection = $context->api->getCollection($field->collections[0]);
+        $resources = self::relatedResources($field, $context);
 
         $query->{static::QUERY_BUILDER_METHOD}($field->property ?: $field->name, function (
             $query,
-        ) use ($value, $relatedCollection, $context) {
-            if ($relatedCollection instanceof EloquentResource) {
-                $relatedCollection->scope($query, $context);
-            }
+        ) use ($value, $resources, $relatedCollection, $context) {
+            self::scopeRelatedQuery($resources, $query, $context);
 
             if (array_is_list($value)) {
                 $query->whereKey(array_merge(...array_map(fn($v) => explode(',', $v), $value)));
