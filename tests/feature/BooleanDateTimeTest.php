@@ -25,11 +25,7 @@ class BooleanDateTimeTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    BooleanDateTime::make('isDeleted')
-                        ->property('deletedAt')
-                        ->writable(),
-                ],
+                fields: [BooleanDateTime::make('isDeleted')->property('deletedAt')->writable()],
             ),
         );
 
@@ -49,11 +45,7 @@ class BooleanDateTimeTest extends AbstractTestCase
                 'users',
                 models: [($user = (object) ['id' => '1'])],
                 endpoints: [Update::make()],
-                fields: [
-                    BooleanDateTime::make('isDeleted')
-                        ->property('deletedAt')
-                        ->writable(),
-                ],
+                fields: [BooleanDateTime::make('isDeleted')->property('deletedAt')->writable()],
             ),
         );
 
@@ -79,11 +71,7 @@ class BooleanDateTimeTest extends AbstractTestCase
                 'users',
                 models: [($user = (object) ['id' => '1'])],
                 endpoints: [Update::make()],
-                fields: [
-                    BooleanDateTime::make('isDeleted')
-                        ->property('deletedAt')
-                        ->writable(),
-                ],
+                fields: [BooleanDateTime::make('isDeleted')->property('deletedAt')->writable()],
             ),
         );
 

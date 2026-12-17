@@ -39,7 +39,7 @@ class Create implements Endpoint
 
         $collection = $context->collection;
 
-        if (!$collection instanceof Creatable) {
+        if (!($collection instanceof Creatable)) {
             throw new RuntimeException(
                 sprintf('%s must implement %s', get_class($collection), Creatable::class),
             );

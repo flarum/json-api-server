@@ -25,7 +25,7 @@ class OffsetPagination implements Pagination
     {
         $collection = $this->context->collection;
 
-        if (!$collection instanceof Paginatable) {
+        if (!($collection instanceof Paginatable)) {
             throw new RuntimeException(
                 sprintf('%s must implement %s', get_class($collection), Paginatable::class),
             );

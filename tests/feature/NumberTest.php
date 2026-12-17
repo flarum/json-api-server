@@ -46,11 +46,7 @@ class NumberTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('count')
-                        ->type(Number::make())
-                        ->writable(),
-                ],
+                fields: [Attribute::make('count')->type(Number::make())->writable()],
             ),
         );
 

@@ -67,9 +67,7 @@ class CompoundBench
                 endpoints: [Index::make()],
                 fields: [
                     Str::make('title'),
-                    ToOne::make('author')
-                        ->type('people')
-                        ->includable(),
+                    ToOne::make('author')->type('people')->includable(),
                     ToMany::make('comments')->includable(),
                 ],
             ),

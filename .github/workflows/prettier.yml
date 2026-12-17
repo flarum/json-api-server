@@ -1,27 +1,25 @@
 name: Prettier
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   prettier:
     runs-on: ubuntu-latest
 
-    permissions:
-      contents: write
-
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
-          # Make sure the actual branch is checked out when running on pull requests
-          ref: ${{ github.head_ref }}
-          fetch-depth: 0
+          node-version: 24
+          cache: npm
 
       - run: npm ci
 
-      - run: npm run prettier
-
-      - name: Commit changes
-        uses: stefanzweifel/git-auto-commit-action@v4
-        with:
-          commit_message: Run Prettier
-          branch: ${{ github.head_ref }}
+      - run: npm run prettier:check

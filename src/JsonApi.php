@@ -247,7 +247,7 @@ class JsonApi implements RequestHandlerInterface
      */
     public function error($e): Response
     {
-        if (!$e instanceof ErrorProvider) {
+        if (!($e instanceof ErrorProvider)) {
             $e = new InternalServerErrorException();
         }
 

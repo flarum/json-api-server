@@ -71,7 +71,7 @@ class Index implements Endpoint
 
         $collection = $context->collection;
 
-        if (!$collection instanceof Listable) {
+        if (!($collection instanceof Listable)) {
             throw new RuntimeException(
                 sprintf('%s must implement %s', get_class($collection), Listable::class),
             );

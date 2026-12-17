@@ -16,8 +16,7 @@ class MockCollection implements Collection, Listable, Paginatable
         private readonly array $endpoints = [],
         private readonly array $filters = [],
         private readonly array $sorts = [],
-    ) {
-    }
+    ) {}
 
     public function name(): string
     {

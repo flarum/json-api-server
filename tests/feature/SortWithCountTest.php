@@ -73,9 +73,7 @@ class SortWithCountTest extends AbstractTestCase
                 [3 => 3, 1 => 2, 2 => 0],
             ],
             'without scope, custom relationship and alias' => [
-                SortWithCount::make('popularity')
-                    ->relationship('comments')
-                    ->countAs('total'),
+                SortWithCount::make('popularity')->relationship('comments')->countAs('total'),
                 '-popularity',
                 'total',
                 [3 => 3, 1 => 2, 2 => 0],
@@ -102,8 +100,7 @@ class SortWithCountTest extends AbstractTestCase
                 public function __construct(
                     private SortWithCount $sort,
                     private string $countColumn,
-                ) {
-                }
+                ) {}
 
                 public function type(): string
                 {

@@ -97,21 +97,15 @@ class PostsResource extends AbstractResource
     public function fields(): array
     {
         return [
-            Field\Attribute::make('title')
-                ->type(Type\Str::make())
-                ->writable(),
+            Field\Attribute::make('title')->type(Type\Str::make())->writable(),
 
-            Field\Attribute::make('body')
-                ->type(Type\Str::make())
-                ->writable(),
+            Field\Attribute::make('body')->type(Type\Str::make())->writable(),
 
             Field\Attribute::make('createdAt')
                 ->type(Type\DateTime::make())
                 ->default(fn() => new DateTime()),
 
-            Field\ToOne::make('author')
-                ->type('users')
-                ->includable(),
+            Field\ToOne::make('author')->type('users')->includable(),
 
             Field\ToMany::make('comments'),
         ];

@@ -32,7 +32,7 @@ class WhereHas extends Filter
     {
         $resource = $context->collection;
 
-        if (!$resource instanceof EloquentResource) {
+        if (!($resource instanceof EloquentResource)) {
             throw new LogicException(
                 sprintf('The %s filter can only be used for Eloquent resources', get_class($this)),
             );
@@ -44,7 +44,7 @@ class WhereHas extends Filter
                 ? $this->field
                 : $context->fields($resource)[$this->field ?: $this->name] ?? null;
 
-        if (!$field instanceof Relationship || count($field->collections) !== 1) {
+        if (!($field instanceof Relationship) || count($field->collections) !== 1) {
             throw new LogicException(
                 sprintf(
                     'The %s filter must have a non-polymorphic relationship field',

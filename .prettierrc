@@ -2,7 +2,7 @@
     "singleQuote": true,
     "printWidth": 100,
     "proseWrap": "always",
-    "phpVersion": "8.1",
+    "phpVersion": "8.3",
     "plugins": ["@prettier/plugin-php"],
     "overrides": [
         {

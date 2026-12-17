@@ -156,9 +156,7 @@ soft-deleted instead of a nullable date-time value, you can use a
 ```php
 use Tobyz\JsonApiServer\Schema\Field\BooleanDateTime;
 
-BooleanDateTime::make('isDeleted')
-    ->property('deleted_at')
-    ->writable();
+BooleanDateTime::make('isDeleted')->property('deleted_at')->writable();
 ```
 
 ## Filters

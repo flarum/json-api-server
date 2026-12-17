@@ -24,11 +24,7 @@ class FieldRequiredTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('required')
-                        ->writable()
-                        ->required(),
-                ],
+                fields: [Attribute::make('required')->writable()->required()],
             ),
         );
 
@@ -47,11 +43,7 @@ class FieldRequiredTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('required')
-                        ->writable()
-                        ->required(),
-                ],
+                fields: [Attribute::make('required')->writable()->required()],
             ),
         );
 

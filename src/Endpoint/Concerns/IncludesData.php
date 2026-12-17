@@ -76,7 +76,7 @@ trait IncludesData
 
                 if (
                     !($field = $fields[$name] ?? null) ||
-                    !$field instanceof Relationship ||
+                    !($field instanceof Relationship) ||
                     !$field->includable
                 ) {
                     continue;

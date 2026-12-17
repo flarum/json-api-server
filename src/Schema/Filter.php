@@ -11,9 +11,7 @@ abstract class Filter
     use HasDescription;
     use HasVisibility;
 
-    public function __construct(public string $name)
-    {
-    }
+    public function __construct(public string $name) {}
 
     abstract public function apply(object $query, string|array $value, Context $context): void;
 }

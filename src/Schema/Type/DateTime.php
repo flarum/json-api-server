@@ -33,7 +33,7 @@ class DateTime implements Type
 
     public function validate(mixed $value, callable $fail): void
     {
-        if (!$value instanceof \DateTime) {
+        if (!($value instanceof \DateTime)) {
             $fail('must be a date-time');
         }
     }

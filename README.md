@@ -79,9 +79,7 @@ class UsersResource extends EloquentResource
 
             Field\ToOne::make('address')->includable(),
 
-            Field\ToMany::make('friends')
-                ->type('users')
-                ->includable(),
+            Field\ToMany::make('friends')->type('users')->includable(),
         ];
     }
 

@@ -42,11 +42,7 @@ class InclusionOfRelatedResourcesTest extends AbstractTestCase
                     ($comment1 = (object) ['id' => '1', 'author' => $user1]),
                     ($comment2 = (object) ['id' => '2', 'author' => $user2]),
                 ],
-                fields: [
-                    ToOne::make('author')
-                        ->type('users')
-                        ->includable(),
-                ],
+                fields: [ToOne::make('author')->type('users')->includable()],
             ),
         );
 
@@ -64,9 +60,7 @@ class InclusionOfRelatedResourcesTest extends AbstractTestCase
                 endpoints: [Show::make(), Index::make()],
                 fields: [
                     Attribute::make('title'),
-                    ToOne::make('author')
-                        ->type('users')
-                        ->includable(),
+                    ToOne::make('author')->type('users')->includable(),
                     ToMany::make('comments')->includable(),
                 ],
             ),
@@ -201,11 +195,7 @@ class InclusionOfRelatedResourcesTest extends AbstractTestCase
             new MockResource(
                 'posts',
                 models: [($post1 = (object) ['id' => '1', 'author' => $user1])],
-                fields: [
-                    ToOne::make('author')
-                        ->type('users')
-                        ->includable(),
-                ],
+                fields: [ToOne::make('author')->type('users')->includable()],
             ),
         );
 
@@ -224,11 +214,7 @@ class InclusionOfRelatedResourcesTest extends AbstractTestCase
                     ((object) ['id' => '2', 'subject' => $user1]),
                 ],
                 endpoints: [Index::make()],
-                fields: [
-                    ToOne::make('subject')
-                        ->collection('subjects')
-                        ->includable(),
-                ],
+                fields: [ToOne::make('subject')->collection('subjects')->includable()],
             ),
         );
 

@@ -116,9 +116,7 @@ abstract class EloquentResource extends AbstractResource implements
     /**
      * Hook to scope a query for this resource.
      */
-    public function scope(Builder $query, Context $context): void
-    {
-    }
+    public function scope(Builder $query, Context $context): void {}
 
     public function results(object $query, Context $context): array
     {

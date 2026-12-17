@@ -18,7 +18,7 @@ trait FindsResources
     {
         $collection = $context->collection;
 
-        if (!$collection instanceof Findable) {
+        if (!($collection instanceof Findable)) {
             throw new RuntimeException(
                 sprintf('%s must implement %s', get_class($collection), Findable::class),
             );

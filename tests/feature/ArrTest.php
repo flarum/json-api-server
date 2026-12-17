@@ -26,11 +26,7 @@ class ArrTest extends AbstractTestCase
             new MockResource(
                 'customers',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('featureToggles')
-                        ->type(Arr::make())
-                        ->writable(),
-                ],
+                fields: [Attribute::make('featureToggles')->type(Arr::make())->writable()],
             ),
         );
 
@@ -120,12 +116,7 @@ class ArrTest extends AbstractTestCase
                 endpoints: [Create::make()],
                 fields: [
                     Attribute::make('featureToggles')
-                        ->type(
-                            Arr::make()
-                                ->minItems(2)
-                                ->maxItems(4)
-                                ->uniqueItems(),
-                        )
+                        ->type(Arr::make()->minItems(2)->maxItems(4)->uniqueItems())
                         ->writable(),
                 ],
             ),

@@ -44,7 +44,7 @@ class Delete implements Endpoint
             $resource = $context->resource($context->collection->resource($model, $context)),
         );
 
-        if (!$resource instanceof Deletable) {
+        if (!($resource instanceof Deletable)) {
             throw new RuntimeException(
                 sprintf('%s must implement %s', get_class($resource), Deletable::class),
             );

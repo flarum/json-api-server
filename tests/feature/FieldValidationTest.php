@@ -26,9 +26,7 @@ class FieldValidationTest extends AbstractTestCase
                 'users',
                 endpoints: [Create::make()],
                 fields: [
-                    Attribute::make('name')
-                        ->writable()
-                        ->validate(fn($value, $fail) => $fail()),
+                    Attribute::make('name')->writable()->validate(fn($value, $fail) => $fail()),
                 ],
             ),
         );
@@ -50,9 +48,7 @@ class FieldValidationTest extends AbstractTestCase
                 models: [(object) ['id' => '1']],
                 endpoints: [Update::make()],
                 fields: [
-                    Attribute::make('name')
-                        ->writable()
-                        ->validate(fn($value, $fail) => $fail()),
+                    Attribute::make('name')->writable()->validate(fn($value, $fail) => $fail()),
                 ],
             ),
         );

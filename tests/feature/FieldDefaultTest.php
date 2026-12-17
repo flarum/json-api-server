@@ -23,11 +23,7 @@ class FieldDefaultTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('name')
-                        ->writable()
-                        ->default(fn() => 'default'),
-                ],
+                fields: [Attribute::make('name')->writable()->default(fn() => 'default')],
             ),
         );
 
@@ -49,11 +45,7 @@ class FieldDefaultTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('name')
-                        ->writable()
-                        ->default('default'),
-                ],
+                fields: [Attribute::make('name')->writable()->default('default')],
             ),
         );
 
@@ -75,11 +67,7 @@ class FieldDefaultTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('name')
-                        ->writable()
-                        ->default(fn() => 'default'),
-                ],
+                fields: [Attribute::make('name')->writable()->default(fn() => 'default')],
             ),
         );
 

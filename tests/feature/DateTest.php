@@ -45,11 +45,7 @@ class DateTest extends AbstractTestCase
             $resource = new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('dob')
-                        ->type(Date::make())
-                        ->writable(),
-                ],
+                fields: [Attribute::make('dob')->type(Date::make())->writable()],
             ),
         );
 
@@ -68,11 +64,7 @@ class DateTest extends AbstractTestCase
             new MockResource(
                 'users',
                 endpoints: [Create::make()],
-                fields: [
-                    Attribute::make('dob')
-                        ->type(Date::make())
-                        ->writable(),
-                ],
+                fields: [Attribute::make('dob')->type(Date::make())->writable()],
             ),
         );
 
