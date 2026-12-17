@@ -6,12 +6,15 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Tobyz\JsonApiServer\Context;
+use Tobyz\JsonApiServer\Laravel\Concerns\ScopesRelatedQueries;
 use Tobyz\JsonApiServer\Laravel\Field\ToMany;
 use Tobyz\JsonApiServer\Laravel\Field\ToOne;
 use Tobyz\JsonApiServer\Schema\Field\Relationship;
 
 abstract class EloquentBuffer
 {
+    use ScopesRelatedQueries;
+
     private static array $buffer = [];
 
     public static function add(Model $model, string $relationName): void
@@ -36,55 +39,58 @@ abstract class EloquentBuffer
                 $relationship,
                 $context,
             ) {
-                $query = $relation->getQuery();
+                $resources = self::relatedResources($relationship, $context);
 
-                // When loading the relationship, we need to scope the query
-                // using the scopes defined in the related API resource – there
-                // may be multiple if this is a polymorphic relationship. We
-                // start by getting the resource types this relationship
-                // could possibly contain.
-                $resources = $context->api->resources;
-
-                if ($type = $relationship->collections) {
-                    $resources = array_intersect_key($resources, array_flip($type));
-                }
-
-                // Now, construct a map of model class names -> scoping
-                // functions. This will be provided to the MorphTo::constrain
-                // method in order to apply type-specific scoping.
-                $constrain = [];
-
-                foreach ($resources as $resource) {
-                    $modelClass = get_class($resource->newModel($context));
-
-                    if ($resource instanceof EloquentResource && !isset($constrain[$modelClass])) {
-                        $constrain[$modelClass] = function ($query) use (
-                            $resource,
-                            $context,
-                            $relationship,
-                            $relation,
-                        ) {
-                            $resource->scope($query, $context);
-
-                            if (
-                                ($relationship instanceof ToMany ||
-                                    $relationship instanceof ToOne) &&
-                                $relationship->scope
-                            ) {
-                                ($relationship->scope)($relation, $context);
-                            }
-                        };
+                $applyRelationshipScope = function () use ($relationship, $relation, $context) {
+                    if (
+                        ($relationship instanceof ToMany || $relationship instanceof ToOne) &&
+                        $relationship->scope
+                    ) {
+                        self::applyScope(
+                            $relation->getQuery(),
+                            fn() => ($relationship->scope)($relation, $context),
+                        );
                     }
-                }
+                };
 
                 if ($relation instanceof MorphTo) {
-                    $relation->constrain($constrain);
-                } elseif ($constrain) {
-                    reset($constrain)($query);
+                    // MorphTo copies its conditions to the query for each type
+                    // before running that type's callback.
+                    $applyRelationshipScope();
+                    self::scopeMorphTo($relation, $resources, $context);
+                } else {
+                    self::scopeRelatedQuery($resources, $relation->getQuery(), $context);
+                    $applyRelationshipScope();
                 }
             },
         ]);
 
         static::$buffer[get_class($model)][$relationName] = [];
+    }
+
+    private static function scopeMorphTo(
+        MorphTo $relation,
+        array $resources,
+        Context $context,
+    ): void {
+        // constrain() replaces the callback for a class, which would drop the
+        // constraints the model's own relationship method defines.
+        $existing = (fn() => $this->morphableConstraints)->call($relation);
+
+        $constraints = [];
+
+        foreach (array_keys($relation->getDictionary()) as $type) {
+            $class = get_class($relation->createModelByType($type));
+
+            $constraints[$class] = function ($query) use ($existing, $class, $resources, $context) {
+                if ($constraint = $existing[$class] ?? null) {
+                    self::applyScope($query, fn() => $constraint($query));
+                }
+
+                self::scopeRelatedQuery($resources, $query, $context);
+            };
+        }
+
+        $relation->constrain($constraints);
     }
 }

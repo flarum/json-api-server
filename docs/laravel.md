@@ -110,6 +110,10 @@ class PostsResource extends EloquentResource
 This method will also be used to scope queries when retrieving related models
 for a relationship.
 
+If a relationship can contain several resources whose Eloquent models are the
+same or extend one another, only the scope of the first one that matches is
+used.
+
 ### Soft Deleting
 
 If your Eloquent model is
