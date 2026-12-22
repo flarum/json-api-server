@@ -16,6 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         php-versions: ['8.3', '8.4', '8.5', '8.6']
+        psr-http-message: ['^1.1', '^2.0']
 
     steps:
       - uses: actions/checkout@v7
@@ -28,7 +29,7 @@ jobs:
           coverage: none
 
       - name: Install dependencies
-        run: composer install --prefer-dist
+        run: composer update --prefer-dist --with 'psr/http-message:${{ matrix.psr-http-message }}'
 
       - name: Run test suite
         run: composer run-script test
